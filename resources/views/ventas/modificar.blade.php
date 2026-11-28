@@ -16,7 +16,7 @@
                         <form action="{{route('venta_modificada')}}" method="post">
                             {{csrf_field()}}
                             {{method_field('PUT')}}
-                            <input type="text" required="" placeholder="Ingresa la Venta"  name="id" class="form-control" value="{{$venta->id}}">
+                            <input type="hidden" required="" placeholder="Ingresa la Venta"  name="id" class="form-control" value="{{$venta->id}}">
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Venta</label>
                                 <div class="col-12 col-sm-8 col-lg-6">

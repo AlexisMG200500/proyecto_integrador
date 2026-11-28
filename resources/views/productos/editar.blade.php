@@ -16,7 +16,7 @@
                         <form action="{{route('producto_editado')}}" method="post">
                             @csrf
                             @method('PUT')                                        
-                            <input type="text" required="" placeholder="Ingresa tu Nombre del Producto"  name="id" class="form-control" value="{{$producto->id}}">
+                            <input type="hidden" required="" placeholder="Ingresa tu Nombre del Producto"  name="id" class="form-control" value="{{$producto->id}}">
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Producto</label>
                                 <div class="col-12 col-sm-8 col-lg-6">

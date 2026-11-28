@@ -8,7 +8,7 @@
   <body>
 
     <div class="login-box">
-      <img src="img/logo.png" class="avatar" alt="Avatar Image">
+      <img src="{{ asset('img/logo.png') }}" class="avatar" alt="Avatar Image">
       <h1>Recuperar Contraseña</h1>
       <br><br>
 
