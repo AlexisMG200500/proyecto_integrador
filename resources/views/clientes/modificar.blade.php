@@ -16,7 +16,7 @@
                         <form action="{{route('cliente_modificado')}}" method="post">
                             {{csrf_field()}}
                             {{method_field('PUT')}}
-                            <input type="text" required="" placeholder="Ingresa tu Nombre"  name="id" class="form-control" value="{{$cliente->id}}">
+                            <input type="hidden" required="" placeholder="Ingresa tu Nombre"  name="id" class="form-control" value="{{$cliente->id}}">
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Nombre</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
