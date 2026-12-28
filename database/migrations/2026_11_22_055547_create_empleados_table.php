@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('empleados', function (Blueprint $table) {
             $table->bigIncrements('id');
+            // Cuenta con la que entra el empleado (opcional, una por empleado)
+            $table->foreignId('usuario_id')->nullable()->unique()->constrained('usuarios')->nullOnDelete();
             $table->string('nombre');
             $table->string('apellido_paterno');
             $table->string('apellido_materno');

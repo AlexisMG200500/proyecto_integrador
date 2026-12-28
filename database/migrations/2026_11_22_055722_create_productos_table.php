@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('productos', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->foreignId('categoria_id')->constrained('categorias')->restrictOnDelete();
             $table->string('producto');
             $table->string('serie');
             $table->string('caracteristicas');
-            $table->string('falla');
-            $table->string('cantidad');
-            $table->string('precio');
+            $table->unsignedInteger('cantidad')->default(0); // existencias
+            $table->decimal('precio', 10, 2);
             $table->timestamps();
         });
     }

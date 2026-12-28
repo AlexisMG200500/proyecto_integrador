@@ -50,5 +50,9 @@ class UsuarioSeeder extends Seeder
                 ['nombre' => $nombre, 'usuario' => $usuario, 'password' => $password]
             );
         }
+
+        // Los demás quedan como vendedor, que es el valor por defecto
+        Usuario::whereIn('email', ['alexis.morgomez20@gmail.com', 'maria.lopez@example.com'])
+            ->update(['rol' => 'administrador']);
     }
 }

@@ -31,10 +31,10 @@
                 @forelse ($clientes as $cliente)
                 <tr>
                     <td style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 6px; text-align: center;">{{ $cliente->id }}</td>
-                    <td style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #0f172a; border: 1px solid #cbd5e1; padding: 6px;">{{ $cliente->nombre }} {{$cliente->apellido_paterno}} {{$cliente->apellido_materno}}</td>
-                    <td style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #1e293b; border: 1px solid #cbd5e1; padding: 6px;">{{ $cliente->email }}</td>
-                    <td style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #1d4ed8; border: 1px solid #cbd5e1; padding: 6px;">{{ $cliente->telefono }}</td>
-                    <td style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #475569; border: 1px solid #cbd5e1; padding: 6px;">{{ $cliente->direccion }}</td>
+                    <td data-type="s" style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #0f172a; border: 1px solid #cbd5e1; padding: 6px;">{{ $cliente->nombre }} {{$cliente->apellido_paterno}} {{$cliente->apellido_materno}}</td>
+                    <td data-type="s" style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #1e293b; border: 1px solid #cbd5e1; padding: 6px;">{{ $cliente->email }}</td>
+                    <td data-type="s" style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #1d4ed8; border: 1px solid #cbd5e1; padding: 6px;">{{ $cliente->telefono }}</td>
+                    <td data-type="s" style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #475569; border: 1px solid #cbd5e1; padding: 6px;">{{ $cliente->direccion }}</td>
                 </tr>
                 @empty
                 <tr>

@@ -219,7 +219,7 @@
                     <th>Producto</th>
                     <th>Serie</th>
                     <th>Característica</th>
-                    <th>Falla</th>
+                    <th>Categoría</th>
                     <th class="col-center">Cantidad</th>
                     <th class="col-right">Precio</th>
                 </tr>
@@ -230,7 +230,7 @@
                         <td><strong>{{ $pro->producto }}</strong></td>
                         <td>{{ $pro->serie ?? 'N/A' }}</td>
                         <td>{{ $pro->caracteristicas ?? 'Sin especificar' }}</td>
-                        <td>{{ $pro->falla ?? 'Sin falla reportada' }}</td>
+                        <td>{{ $pro->categoria->nombre }}</td>
                         <td class="col-center">{{ $pro->cantidad }}</td>
                         <td class="col-right">${{ number_format((float) $pro->precio, 2) }}</td>
                     </tr>

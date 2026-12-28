@@ -101,7 +101,7 @@
                     <th>Nombre</th>
                     <th>Usuario</th>
                     <th>Email</th>
-                    <th>Password</th>
+                    <th>Rol</th>
                 </tr>
             </thead>
             <tbody>
@@ -111,7 +111,7 @@
                         <td>{{ $usuario->nombre }}</td>
                         <td>{{ $usuario->usuario }}</td>
                         <td>{{ $usuario->email }}</td>
-                        <td>{{ $usuario->password }}</td>
+                        <td>{{ ucfirst($usuario->rol) }}</td>
                     </tr>
                 @endforeach
             </tbody>

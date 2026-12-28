@@ -18,31 +18,42 @@
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Nombre</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa tu Nombre"  name="nombre" class="form-control">
+                                    <input type="text" required="" placeholder="Ingresa tu Nombre"  name="nombre" class="form-control" value="{{ old('nombre') }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">A. Paterno</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa el Apellido Paterno"  name="apellido_paterno" class="form-control">
+                                    <input type="text" required="" placeholder="Ingresa el Apellido Paterno"  name="apellido_paterno" class="form-control" value="{{ old('apellido_paterno') }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">A. Materno</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa el Apellido Materno"  name="apellido_materno" class="form-control">
+                                    <input type="text" required="" placeholder="Ingresa el Apellido Materno"  name="apellido_materno" class="form-control" value="{{ old('apellido_materno') }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Telefono</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa el Telefono"  name="telefono" class="form-control">
+                                    <input type="text" required="" placeholder="Ingresa el Telefono"  name="telefono" class="form-control" value="{{ old('telefono') }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Direccion</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa la Direccion"  name="direccion" class="form-control">
+                                    <input type="text" required="" placeholder="Ingresa la Direccion"  name="direccion" class="form-control" value="{{ old('direccion') }}">
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label class="col-12 col-sm-3 col-form-label text-sm-right">Cuenta de usuario (opcional)</label>
+                                <div class="col-12 col-sm-8 col-lg-6">
+                                    <select name="usuario_id" class="form-control">
+                                        <option value="">Sin cuenta</option>
+                                        @foreach ($usuarios as $usuario)
+                                            <option value="{{ $usuario->id }}" @selected(old('usuario_id') == $usuario->id)>{{ $usuario->nombre }} ({{ $usuario->usuario }})</option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </div>
                             <div class="form-group row text-right">

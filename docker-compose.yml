@@ -1,18 +1,18 @@
 services:
-  laravel-app:
+  laravel-health:
     build: .
-    container_name: laravel-app
+    container_name: health-laravel-web
     restart: unless-stopped
     env_file:
       - .env
     networks:
-      - homelab-net
+      - tunnel-net
       - homelab-db-net
 
 networks:
-  homelab-net:
+  tunnel-net:
     external: true
-    name: homelab-net
+    name: servidor-web_homelab-net
   homelab-db-net:
     external: true
     name: homelab-db-net

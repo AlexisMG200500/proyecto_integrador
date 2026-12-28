@@ -14,9 +14,10 @@ return new class extends Migration
         Schema::create('usuarios', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('nombre');        
-            $table->string('usuario');
-            $table->string('email');
+            $table->string('usuario')->unique();
+            $table->string('email')->unique();
             $table->string('password');
+            $table->string('rol')->default('vendedor'); // ver Usuario::ROLES
             $table->timestamps();
         });
     }

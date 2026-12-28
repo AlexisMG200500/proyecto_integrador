@@ -18,37 +18,37 @@
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Nombre</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa tu Nombre"  name="nombre" class="form-control">
+                                    <input type="text" required="" placeholder="Ingresa tu Nombre"  name="nombre" class="form-control" value="{{ old('nombre') }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Apellido Paterno</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa el Apellido Paterno" name="apellido_paterno" class="form-control">
+                                    <input type="text" required="" placeholder="Ingresa el Apellido Paterno" name="apellido_paterno" class="form-control" value="{{ old('apellido_paterno') }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Apellido Materno</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa el Apellido Materno" name="apellido_materno" class="form-control">
+                                    <input type="text" required="" placeholder="Ingresa el Apellido Materno" name="apellido_materno" class="form-control" value="{{ old('apellido_materno') }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">E-Mail</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="email" required="" placeholder="Ingresa tu dirección e-mail" name="email" class="form-control">
+                                    <input type="email" required="" placeholder="Ingresa tu dirección e-mail" name="email" class="form-control" value="{{ old('email') }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Telefono</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa un Numero de Telefono"  name="telefono" class="form-control">
+                                    <input type="text" required="" placeholder="Ingresa un Numero de Telefono"  name="telefono" class="form-control" value="{{ old('telefono') }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Dirección</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa la direccion"  name="direccion" class="form-control">
+                                    <input type="text" required="" placeholder="Ingresa la direccion"  name="direccion" class="form-control" value="{{ old('direccion') }}">
                                 </div>
                             </div>
                             <div class="form-group row text-right">

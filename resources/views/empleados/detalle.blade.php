@@ -25,6 +25,7 @@
                                         <th>A. Materno</th>
                                         <th>Telefono</th>
                                         <th>Direccion</th>
+                                        <th>Cuenta</th>
                                         <th>Operaciones</th>
                                     </tr>
                                 </thead>
@@ -36,9 +37,10 @@
                                         <td>{{$empleado->apellido_materno}}</td>
                                         <td>{{$empleado->telefono}}</td>
                                         <td>{{$empleado->direccion}}</td>
+                                        <td>{{ $empleado->usuario->usuario ?? 'Sin cuenta' }}</td>
                                         <td>
                                             <a href="{{route('editar_empleado',$empleado->id)}}"><button type="button" class="btn btn-primary">Modificar</button></a>
-                                            <form action="{{route('eliminar_empleado',$empleado->id)}}" method="post">
+                                            <form action="{{route('eliminar_empleado',$empleado->id)}}" method="post" onsubmit="return confirm('¿Seguro que quieres eliminar este registro?')">
                                                 {{csrf_field()}}
                                                 {{method_field('DELETE')}}
                                                 <button type="submit" class="btn btn-danger">Eliminar</button>

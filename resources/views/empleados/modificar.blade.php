@@ -20,31 +20,42 @@
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Nombre</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa tu Nombre"  name="nombre" class="form-control" value="{{$empleado->nombre}}">
+                                    <input type="text" required="" placeholder="Ingresa tu Nombre"  name="nombre" class="form-control" value="{{ old('nombre', $empleado->nombre) }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">A. Paterno</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa el Apellido Paterno"  name="apellido_paterno" class="form-control" value="{{$empleado->apellido_paterno}}">
+                                    <input type="text" required="" placeholder="Ingresa el Apellido Paterno"  name="apellido_paterno" class="form-control" value="{{ old('apellido_paterno', $empleado->apellido_paterno) }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">A. Materno</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa el Apellido Materno"  name="apellido_materno" class="form-control" value="{{$empleado->apellido_materno}}">
+                                    <input type="text" required="" placeholder="Ingresa el Apellido Materno"  name="apellido_materno" class="form-control" value="{{ old('apellido_materno', $empleado->apellido_materno) }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Telefono</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa el Telefono"  name="telefono" class="form-control" value="{{$empleado->telefono}}">
+                                    <input type="text" required="" placeholder="Ingresa el Telefono"  name="telefono" class="form-control" value="{{ old('telefono', $empleado->telefono) }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Direccion</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa la Direccion"  name="direccion" class="form-control" value="{{$empleado->direccion}}">
+                                    <input type="text" required="" placeholder="Ingresa la Direccion"  name="direccion" class="form-control" value="{{ old('direccion', $empleado->direccion) }}">
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label class="col-12 col-sm-3 col-form-label text-sm-right">Cuenta de usuario (opcional)</label>
+                                <div class="col-12 col-sm-8 col-lg-6">
+                                    <select name="usuario_id" class="form-control">
+                                        <option value="">Sin cuenta</option>
+                                        @foreach ($usuarios as $usuario)
+                                            <option value="{{ $usuario->id }}" @selected(old('usuario_id', $empleado->usuario_id) == $usuario->id)>{{ $usuario->nombre }} ({{ $usuario->usuario }})</option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </div>
                             <div class="form-group row text-right">

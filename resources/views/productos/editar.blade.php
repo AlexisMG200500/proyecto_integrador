@@ -15,42 +15,48 @@
                     <div class="card-body">
                         <form action="{{route('producto_editado')}}" method="post">
                             @csrf
-                            @method('PUT')                                        
+                            @method('PUT')
+                            <input type="hidden" name="cantidad_anterior" value="{{ $producto->cantidad }}">
                             <input type="hidden" required="" placeholder="Ingresa tu Nombre del Producto"  name="id" class="form-control" value="{{$producto->id}}">
+                            <div class="form-group row">
+                                <label class="col-12 col-sm-3 col-form-label text-sm-right">Categoría</label>
+                                <div class="col-12 col-sm-8 col-lg-6">
+                                    <select name="categoria_id" class="form-control" required>
+                                        <option value="">Selecciona una categoría</option>
+                                        @foreach ($categorias as $categoria)
+                                            <option value="{{ $categoria->id }}" @selected(old('categoria_id', $producto->categoria_id) == $categoria->id)>{{ $categoria->nombre }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Producto</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa tu Nombre del Producto"  name="producto" class="form-control" value="{{$producto->producto}}">
+                                    <input type="text" required="" placeholder="Ingresa tu Nombre del Producto"  name="producto" class="form-control" value="{{ old('producto', $producto->producto) }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Serie</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa la Serie del Producto"  name="serie" class="form-control" value="{{$producto->serie}}">
+                                    <input type="text" required="" placeholder="Ingresa la Serie del Producto"  name="serie" class="form-control" value="{{ old('serie', $producto->serie) }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Caracteristica</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa las Caracteristicas del Producto"  name="caracteristicas" class="form-control" value="{{$producto->caracteristicas}}">
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <label class="col-12 col-sm-3 col-form-label text-sm-right">Falla</label>
-                                <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa las Fallas del Producto"  name="falla" class="form-control" value="{{$producto->falla}}">
+                                    <input type="text" required="" placeholder="Ingresa las Caracteristicas del Producto"  name="caracteristicas" class="form-control" value="{{ old('caracteristicas', $producto->caracteristicas) }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Cantidad</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa las Cantidad del Producto"  name="cantidad" class="form-control" value="{{$producto->cantidad}}">
+                                    <input type="number" min="0" step="1" required="" placeholder="Ingresa las Cantidad del Producto"  name="cantidad" class="form-control" value="{{ old('cantidad', $producto->cantidad) }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Precio</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa el Precio del Producto"  name="precio" class="form-control" value="{{$producto->precio}}">
+                                    <input type="number" min="0" step="0.01" required="" placeholder="Ingresa el Precio del Producto"  name="precio" class="form-control" value="{{ old('precio', $producto->precio) }}">
                                 </div>
                             </div>
                             <div class="form-group row text-right">

@@ -2,8 +2,10 @@
 <html>
   <head>
     <meta charset="utf-8">
-    <title>Login Form Design One | Fazt</title>
-    <link rel="stylesheet" href="css/master1.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SIPRO | Recuperar contraseña</title>
+    <link rel="stylesheet" href="{{ asset('css/master1.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
   </head>
   <body>
 
@@ -21,7 +23,11 @@
         <!-- USERNAME INPUT -->
         <label>Correo Electronico</label>
         <input type="text" name="email">
-        <input type="submit" value="Recuperar Contraseña">
+        <input type="submit" value="Enviar enlace">
+                @foreach ($errors->all() as $mensaje)
+                    <div>{{ $mensaje }}</div><br>
+                @endforeach
+        <a href="{{ route('login') }}">Volver al login</a>
       </form>
     </div>
   </body>

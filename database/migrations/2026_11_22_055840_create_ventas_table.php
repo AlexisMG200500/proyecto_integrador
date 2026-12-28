@@ -13,12 +13,11 @@ return new class extends Migration
     {
         Schema::create('ventas', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('venta');
-            $table->char('cantidad');
-            $table->char('precio');
-            $table->string('caracteristicas');
-            $table->string('descripcion');
-            $table->string('cliente');
+            $table->string('folio')->unique();
+            // No se puede borrar un cliente o empleado que tenga ventas
+            $table->foreignId('cliente_id')->constrained('clientes')->restrictOnDelete();
+            $table->foreignId('empleado_id')->constrained('empleados')->restrictOnDelete();
+            $table->string('descripcion')->nullable();
             $table->timestamps();
         });
     }

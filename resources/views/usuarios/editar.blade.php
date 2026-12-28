@@ -20,25 +20,40 @@
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Nombre</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa tu Nombre"  name="nombre" class="form-control" value="{{$usuario->nombre}}">
+                                    <input type="text" required="" placeholder="Ingresa tu Nombre"  name="nombre" class="form-control" value="{{ old('nombre', $usuario->nombre) }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Usuario</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="text" required="" placeholder="Ingresa el Nombre de Usuario"  name="usuario" class="form-control" value="{{$usuario->usuario}}" >
+                                    <input type="text" required="" placeholder="Ingresa el Nombre de Usuario"  name="usuario" class="form-control" value="{{ old('usuario', $usuario->usuario) }}" >
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">E-Mail</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
-                                    <input type="email" required="" placeholder="Ingresa tu dirección e-mail" name="email" class="form-control" value="{{$usuario->email}}">
+                                    <input type="email" required="" placeholder="Ingresa tu dirección e-mail" name="email" class="form-control" value="{{ old('email', $usuario->email) }}">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-12 col-sm-3 col-form-label text-sm-right">Password</label>
                                 <div class="col-12 col-sm-8 col-lg-6">
                                     <input type="password" name="password" placeholder="Déjalo vacío para no cambiarla" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label class="col-12 col-sm-3 col-form-label text-sm-right">Rol</label>
+                                <div class="col-12 col-sm-8 col-lg-6">
+                                    @if ($usuario->id == session('sessionid'))
+                                        <input type="hidden" name="rol" value="{{ $usuario->rol }}">
+                                        <p class="form-control-plaintext mb-0">{{ ucfirst($usuario->rol) }} (no puedes cambiar tu propio rol)</p>
+                                    @else
+                                        <select name="rol" class="form-control" required>
+                                            @foreach (App\Models\Usuario::ROLES as $rol)
+                                                <option value="{{ $rol }}" @selected(old('rol', $usuario->rol) == $rol)>{{ ucfirst($rol) }}</option>
+                                            @endforeach
+                                        </select>
+                                    @endif
                                 </div>
                             </div>
                             <div class="form-group row text-right">
