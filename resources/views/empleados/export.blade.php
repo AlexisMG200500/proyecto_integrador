@@ -36,19 +36,19 @@
                         <td style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 6px; text-align: center;">
                             {{ $empleado->id }}
                         </td>
-                        <td style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #0f172a; border: 1px solid #cbd5e1; padding: 6px;">
+                        <td data-type="s" style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #0f172a; border: 1px solid #cbd5e1; padding: 6px;">
                             {{ $empleado->nombre }}
                         </td>
-                        <td style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #1e293b; border: 1px solid #cbd5e1; padding: 6px;">
+                        <td data-type="s" style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #1e293b; border: 1px solid #cbd5e1; padding: 6px;">
                             {{ $empleado->apellido_paterno }}
                         </td>
-                        <td style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #1e293b; border: 1px solid #cbd5e1; padding: 6px;">
+                        <td data-type="s" style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #1e293b; border: 1px solid #cbd5e1; padding: 6px;">
                             {{ $empleado->apellido_materno }}
                         </td>
-                        <td style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #1d4ed8; border: 1px solid #cbd5e1; padding: 6px;">
+                        <td data-type="s" style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #1d4ed8; border: 1px solid #cbd5e1; padding: 6px;">
                             {{ $empleado->telefono }}
                         </td>
-                        <td style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #475569; border: 1px solid #cbd5e1; padding: 6px;">
+                        <td data-type="s" style="background-color: {{ $loop->even ? '#f8fafc' : '#ffffff' }}; color: #475569; border: 1px solid #cbd5e1; padding: 6px;">
                             {{ $empleado->direccion }}
                         </td>
                     </tr>

@@ -10,17 +10,6 @@
         </div>
         <div class="row">
             <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
-                <div class="box-body">
-                    <form name="search" action="#" method="GET">
-                        <div class="input-group">
-                            <span class="input-group-addon" id="sizing-addon1"><i class="glyphicon glyphicon-search"></i></span>
-                            <input type="text" class="form-control" name="criterio" placeholder="Ingresa un Criterio de Búsqueda...">
-                            <span class="input-group-btn">
-                                <input type="submit" class="pull-right btn btn-info" value="Buscar Ahora">
-                            </span>
-                        </div>
-                    </form>
-                </div>
                 <div class="card">
                     <div class="card-header">
                         <h2><a href="{{route('alta_empleado')}}"><button type="button" class="btn btn-success float-right">+ Registrar empleado</button></a></h2>
@@ -51,7 +40,7 @@
                                         <td>
                                             <a href="{{route('detalle_empleado',$empleado->id)}}"><button type="button" class="btn btn-secondary">Ver</button></a>
                                             <a href="{{route('editar_empleado',$empleado->id)}}"><button type="button" class="btn btn-primary">Modificar</button></a>
-                                            <form action="{{route('eliminar_empleado',$empleado->id)}}" method="post">
+                                            <form action="{{route('eliminar_empleado',$empleado->id)}}" method="post" onsubmit="return confirm('¿Seguro que quieres eliminar este registro?')">
                                                 {{csrf_field()}}
                                                 {{method_field('DELETE')}}
                                                 <button type="submit" class="btn btn-danger">Eliminar</button>

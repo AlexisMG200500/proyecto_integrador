@@ -7,6 +7,9 @@ use App\Models\Usuario;
 use Illuminate\Support\Facades\Hash;
 use Session;
 use Mail;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 
 class LoginController extends Controller{
   public function login(){
@@ -14,27 +17,31 @@ class LoginController extends Controller{
   }
   
   public function valida(Request $request){
-    $email = $request->email;
-    $password = $request->password;
-    
     $validated = $request->validate([
       'email' => 'required|email',
-      'password' => 'required',
+      'password' => 'required|string',
     ]);
-  
-    $email = $validated['email'];
-    $password = $validated['password'];
-    
-    $consulta = Usuario::where('email', '=', $email)->get();
-    
-    if (count($consulta) == 0 || !Hash::check($password, $consulta[0]->password)) {
+
+    // Máximo 5 intentos fallidos por minuto
+    $intentos = 'login:'.Str::transliterate(Str::lower($validated['email'])).'|'.$request->ip();
+    if (RateLimiter::tooManyAttempts($intentos, 5)) {
+      Session::flash('error', 'Demasiados intentos, espera un minuto');
+      return redirect()->route('login');
+    }
+
+    $usuario = Usuario::where('email', $validated['email'])->first();
+
+    if (!$usuario || !Hash::check($validated['password'], $usuario->password)) {
+      RateLimiter::hit($intentos, 60);
       Session::flash('error', 'El usuario no existe o la contraseña no es correcta');
       return redirect()->route('login');
-    }else{
-      Session::put('sessionnombre',$consulta[0]->nombre);
-      Session::put('sessionid',$consulta[0]->id);
-      return redirect()->route('principal');
     }
+
+    RateLimiter::clear($intentos);
+    Session::regenerate(); // nuevo id de sesión al entrar
+    Session::put('sessionnombre',$usuario->nombre);
+    Session::put('sessionid',$usuario->id);
+    return redirect()->route('principal');
   }
 
   public function cerrarsession(){
@@ -48,49 +55,89 @@ class LoginController extends Controller{
   public function recuperar(){
     return view ('restaurar_email');    
   }
-  public function restaurar(Request $request){
-    $email = $request->email;
 
+  // Envía un enlace al correo. La contraseña NO cambia hasta que se abre el enlace.
+  public function restaurar(Request $request){
     $validated = $request->validate([
       'email'=>'required|email'
     ]);
 
-    $email = $validated['email'];
-
-    $consulta = Usuario::where('email','=',$email)->get();
-
-
-    if($consulta->isEmpty()){
-      Session::flash('no','El correo no existe, verifiquelo de nuevo');
+    // Máximo 5 solicitudes por minuto
+    $intentos = 'restaurar:'.$request->ip();
+    if (RateLimiter::tooManyAttempts($intentos, 5)) {
+      Session::flash('no','Demasiados intentos, espera un minuto');
       return redirect()->route('recuperar');
-    }else{
-      $asunto = "Tu contraseña se ha modificado";
-      $letras = "abcdefghijklmnopqrstuvwxyz0987654321";
-      $nuevopw = substr(str_shuffle($letras),0,8);
-
-      $usuario = $consulta[0];
-      $usuario->password = Hash::make($nuevopw);
-      $usuario->save();
-    
-      $datos = array('destinatario'=>$email, 'nuevopw'=>$nuevopw);
-
-      Mail::send('recupero', $datos, function($msj) use($asunto,$email,$nuevopw){
-        $msj->from('alexis.morgomez20@gmail.com','Alexis Morales Gomez');
-        $msj->to($email);
-        $msj->subject($asunto);
-      });      
-
-      Session::flash('cambio','Tu contraseña ha sido modificada, revisa tu correo');
-      return redirect()->route('login');
-
-
     }
+    RateLimiter::hit($intentos, 60);
+
+    $usuario = Usuario::where('email',$validated['email'])->first();
+
+    if ($usuario) {
+      $token = Str::random(64);
+      DB::table('password_reset_tokens')->updateOrInsert(
+        ['email' => $usuario->email],
+        ['token' => hash('sha256',$token), 'created_at' => now()]
+      );
+
+      $datos = [
+        'nombre' => $usuario->nombre,
+        // Se arma con APP_URL (.env) para que nadie pueda cambiar el dominio del enlace
+        'enlace' => rtrim(config('app.url'),'/').route('nueva_password', ['token' => $token, 'email' => $usuario->email], false),
+      ];
+
+      try {
+        Mail::send('recupero', $datos, function($msj) use($usuario){
+          $msj->to($usuario->email);
+          $msj->subject('Recupera tu contraseña');
+        });
+      } catch (\Throwable $e) {
+        report($e); // el error queda en storage/logs
+        Session::flash('no','No se pudo enviar el correo, inténtalo más tarde');
+        return redirect()->route('recuperar');
+      }
+    }
+
+    // El mismo mensaje exista o no, para no revelar qué correos están registrados
+    Session::flash('cambio','Si el correo está registrado, te enviamos un enlace para cambiar tu contraseña');
+    return redirect()->route('login');
+  }
+
+  public function nueva_password(Request $request, $token){
+    return view('nueva_password',['token' => $token, 'email' => $request->query('email')]);
+  }
+
+  public function guardar_password(Request $request){
+    $validated = $request->validate([
+      'token' => 'required|string',
+      'email' => 'required|email',
+      'password' => 'required|string|min:8|confirmed',
+    ]);
+
+    // El enlace dura 60 minutos
+    $registro = DB::table('password_reset_tokens')
+      ->where('email',$validated['email'])
+      ->where('created_at','>=',now()->subMinutes(60))
+      ->first();
+    $usuario = Usuario::where('email',$validated['email'])->first();
+
+    if (!$registro || !$usuario || !hash_equals($registro->token, hash('sha256',$validated['token']))) {
+      Session::flash('no','El enlace no es válido o ya venció, solicita otro');
+      return redirect()->route('recuperar');
+    }
+
+    $usuario->password = Hash::make($validated['password']);
+    $usuario->save();
+    DB::table('password_reset_tokens')->where('email',$validated['email'])->delete();
+
+    Session::flash('cambio','Tu contraseña ha sido modificada, ya puedes entrar');
+    return redirect()->route('login');
   }
 
   public function principal(){
+    $sessionid = session('sessionid');
     $sessionnombre = session('sessionnombre');
-    if($sessionnombre<>""){
-      return view('layouts.app');
+    if($sessionnombre<>"" && $sessionid<>"" && $this->cuentaExiste()){
+      return view('inicio');
     }else{
       Session::flash('error','Debes iniciar sesión');
       return redirect()->route('login'); 

@@ -5,12 +5,16 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\EmpleadosController;
 use App\Http\Controllers\ProductosController;
 use App\Http\Controllers\VentasController;
+use App\Http\Controllers\CategoriasController;
+use App\Http\Controllers\ReparacionesController;
 
 Route::get('/', [LoginController::class,'login'])->name('login');
 Route::post('/valida', [LoginController::class,'valida'])->name('valida');
 Route::get('/cerrarsession', [LoginController::class,'cerrarsession'])->name('cerrarsession');
 Route::get('/recuperar',[LoginController::class,'recuperar'])->name('recuperar');
 Route::post('/restaurar', [LoginController::class,'restaurar'])->name('restaurar');
+Route::get('/nueva_password/{token}', [LoginController::class,'nueva_password'])->name('nueva_password');
+Route::post('/guardar_password', [LoginController::class,'guardar_password'])->name('guardar_password');
 Route::get('/principal',[LoginController::class,'principal'])->name('principal');
 
 // ! Usuarios
@@ -75,7 +79,28 @@ Route::prefix('ventas')->group(function () {
     Route::get('/ventas_export',[VentasController::class,'ventas_export'])->name('ventas_export');
 });
 
+// ! Categorias
+Route::prefix('categorias')->group(function () {
+    Route::get('/',[CategoriasController::class,'categorias'])->name('categorias');
+    Route::get('/alta_categoria',[CategoriasController::class,'alta_categoria'])->name('alta_categoria');
+    Route::post('/guardar_categoria',[CategoriasController::class,'guardar_categoria'])->name('guardar_categoria');
+    Route::get('/editar_categoria/{id}',[CategoriasController::class,'editar_categoria'])->name('editar_categoria');
+    Route::put('/categoria_editada',[CategoriasController::class,'categoria_editada'])->name('categoria_editada');
+    Route::delete('/eliminar_categoria/{id}',[CategoriasController::class,'eliminar_categoria'])->name('eliminar_categoria');
+});
 
+// ! Reparaciones
+Route::prefix('reparaciones')->group(function () {
+    Route::get('/',[ReparacionesController::class,'reparaciones'])->name('reparaciones');
+    Route::get('/alta_reparacion',[ReparacionesController::class,'alta_reparacion'])->name('alta_reparacion');
+    Route::post('/guardar_reparacion',[ReparacionesController::class,'guardar_reparacion'])->name('guardar_reparacion');
+    Route::get('/detalle_reparacion/{id}',[ReparacionesController::class,'detalle_reparacion'])->name('detalle_reparacion');
+    Route::get('/editar_reparacion/{id}',[ReparacionesController::class,'editar_reparacion'])->name('editar_reparacion');
+    Route::put('/reparacion_editada',[ReparacionesController::class,'reparacion_editada'])->name('reparacion_editada');
+    Route::delete('/eliminar_reparacion/{id}',[ReparacionesController::class,'eliminar_reparacion'])->name('eliminar_reparacion');
+    Route::get('/reparaciones_pdf',[ReparacionesController::class,'reparaciones_pdf'])->name('reparaciones_pdf');
+    Route::get('/reparaciones_export',[ReparacionesController::class,'reparaciones_export'])->name('reparaciones_export');
+});
 
 /* Route::get('/', function () {
     return view('welcome');

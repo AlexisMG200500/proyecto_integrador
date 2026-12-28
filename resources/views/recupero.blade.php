@@ -1,7 +1,9 @@
 <html>
 <head></head>
 <body>
-    <h2 align="center"> Hola, {{$destinatario}}</h2>
-    <h3 align="center"> Tu nueva contraseña es: {{$nuevopw}}</h3>
+    <h2>Hola, {{ $nombre }}</h2>
+    <p>Recibimos una solicitud para cambiar tu contraseña de SIPRO.</p>
+    <p><a href="{{ $enlace }}">Cambiar mi contraseña</a></p>
+    <p>El enlace vence en 60 minutos. Si no lo pediste, ignora este correo: tu contraseña no cambia.</p>
 </body>
 </html>

@@ -22,7 +22,7 @@
                                         <th>Nombre</th>
                                         <th>Usuario</th>
                                         <th>Email</th>
-                                        <th>Password</th>
+                                        <th>Rol</th>
                                         <th>Operaciones</th>
                                     </tr>
                                 </thead>
@@ -31,10 +31,10 @@
                                         <th>{{$usuario->nombre}}</th>
                                         <th>{{$usuario->usuario}}</th>
                                         <td>{{$usuario->email}}</td>
-                                        <td>{{$usuario->password}}</td>
+                                        <td>{{ ucfirst($usuario->rol) }}</td>
                                         <td>
                                             <a href="{{route('editar_usuario', $usuario->id)}}"><button type="button" class="btn btn-primary">Modificar</button></a>
-                                            <form action="{{route('eliminar_usuario',$usuario->id)}}" method="POST">
+                                            <form action="{{route('eliminar_usuario',$usuario->id)}}" method="POST" onsubmit="return confirm('¿Seguro que quieres eliminar este registro?')">
                                                 {{ csrf_field() }}
                                                 {{ method_field('DELETE') }}
                                                 <button type="submit" class="btn btn-danger">Eliminar</button>

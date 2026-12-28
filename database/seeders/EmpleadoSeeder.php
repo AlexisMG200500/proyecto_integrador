@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Empleado;
+use App\Models\Usuario;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
@@ -14,8 +15,8 @@ class EmpleadoSeeder extends Seeder
     public function run(): void
     {
         $empleados = [
-            ['José', 'Martínez', 'López', '5598765401', 'Calle Pino 12, CDMX'],
-            ['Claudia', 'Gutiérrez', 'Salas', '5598765402', 'Av. Central 230, Ecatepec'],
+            ['María', 'López', 'Torres', '5598765401', 'Calle Pino 12, CDMX'],
+            ['Juan', 'Pérez', 'Salas', '5598765402', 'Av. Central 230, Ecatepec'],
             ['Fernando', 'Ramos', 'Ibarra', '5598765403', 'Calle Roble 8, Naucalpan'],
             ['Patricia', 'Domínguez', 'Fuentes', '5598765404', 'Av. Las Torres 55, Toluca'],
             ['Héctor', 'Luna', 'Cervantes', '5598765405', 'Calle Cedro 101, Tlalnepantla'],
@@ -56,5 +57,11 @@ class EmpleadoSeeder extends Seeder
             'created_at' => $now,
             'updated_at' => $now,
         ], $empleados));
+
+        // María y Juan son empleados que también tienen cuenta para entrar
+        foreach (['María' => 'maria.lopez@example.com', 'Juan' => 'juan.perez@example.com'] as $nombre => $email) {
+            $usuario = Usuario::where('email', $email)->first();
+            Empleado::where('nombre', $nombre)->update(['usuario_id' => $usuario->id]);
+        }
     }
 }

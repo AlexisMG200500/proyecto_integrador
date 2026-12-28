@@ -40,7 +40,7 @@
                                         <td>{{$cliente->direccion}}</td>
                                         <td>
                                             <a href="{{route('modificar_cliente',$cliente->id)}}"><button type="button" class="btn btn-primary">Modificar</button></a>
-                                            <form action="{{route('eliminar_cliente',$cliente->id)}}" method="post">
+                                            <form action="{{route('eliminar_cliente',$cliente->id)}}" method="post" onsubmit="return confirm('¿Seguro que quieres eliminar este registro?')">
                                                 {{csrf_field()}}
                                                 {{method_field('DELETE')}}
                                                 <button type="submit" class="btn btn-danger">Eliminar</button>

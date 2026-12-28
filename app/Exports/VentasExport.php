@@ -12,7 +12,7 @@ use App\Models\Venta;
 class VentasExport implements FromView, ShouldAutoSize
 {
     public function view(): View{
-        $ventas = Venta::all();
+        $ventas = Venta::with(['cliente','empleado','detalles.producto'])->get();
         return view('ventas.export',[
             'ventas'=>$ventas
         ]);

@@ -22,7 +22,7 @@
                                         <th>Producto</th>
                                         <th>Serie</th>
                                         <th>Caracteristica</th>
-                                        <th>Falla</th>
+                                        <th>Categoría</th>
                                         <th>Cantidad</th>
                                         <th>Precio</th>
                                         <th>Operaciones</th>
@@ -33,12 +33,12 @@
                                         <th>{{$producto->producto}}</th>
                                         <th>{{$producto->serie}}</th>
                                         <th>{{$producto->caracteristicas}}</th>
-                                        <th>{{$producto->falla}}</th>
+                                        <th>{{$producto->categoria->nombre}}</th>
                                         <td>{{$producto->cantidad}}</td>
                                         <td>{{$producto->precio}}</td>
                                         <td>
                                             <a href="{{route('producto_editar',$producto->id)}}"><button type="button" class="btn btn-primary">Modificar</button></a>
-                                            <form action="{{route('producto_eliminar',$producto->id)}}" method="post">
+                                            <form action="{{route('producto_eliminar',$producto->id)}}" method="post" onsubmit="return confirm('¿Seguro que quieres eliminar este registro?')">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-danger">Eliminar</button>

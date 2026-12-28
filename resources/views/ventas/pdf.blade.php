@@ -226,9 +226,9 @@
                 <tr>
                     <th>Venta</th>
                     <th class="col-center">Cantidad</th>
-                    <th class="col-right">Precio</th>
-                    <th>Características</th>
-                    <th>Descripción</th>
+                    <th class="col-right">Precio unitario</th>
+                    <th>Producto</th>
+                    <th>Empleado</th>
                     <th>Cliente</th>
                 </tr>
             </thead>
@@ -239,20 +239,22 @@
                 @endphp
 
                 @forelse ($ventas as $venta)
+                    @foreach ($venta->detalles as $detalle)
                     @php
-                        $cantidad = (float) $venta->cantidad;
-                        $precio = (float) $venta->precio;
+                        $cantidad = $detalle->cantidad;
+                        $precio = (float) $detalle->precio_unitario;
                         $totalCantidad += $cantidad;
                         $totalImporte += ($cantidad * $precio);
                     @endphp
                     <tr>
-                        <td><strong>{{ $venta->venta }}</strong></td>
-                        <td class="col-center">{{ $venta->cantidad }}</td>
+                        <td><strong>{{ $venta->folio }}</strong></td>
+                        <td class="col-center">{{ $cantidad }}</td>
                         <td class="col-right">${{ number_format($precio, 2) }}</td>
-                        <td>{{ $venta->caracteristicas ?? 'Sin especificar' }}</td>
-                        <td>{{ $venta->descripcion ?? 'Sin descripción' }}</td>
-                        <td>{{ $venta->cliente ?? 'N/A' }}</td>
+                        <td>{{ $detalle->producto->producto }}</td>
+                        <td>{{ $venta->empleado->nombre }} {{ $venta->empleado->apellido_paterno }}</td>
+                        <td>{{ $venta->cliente->nombre }} {{ $venta->cliente->apellido_paterno }}</td>
                     </tr>
+                    @endforeach
                 @empty
                     <tr>
                         <td colspan="6" class="empty-state">

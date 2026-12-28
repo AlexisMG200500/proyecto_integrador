@@ -10,17 +10,6 @@
         </div>
         <div class="row">
             <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
-                <div class="box-body">
-                    <form name="search" action="#" method="GET">
-                        <div class="input-group">
-                            <span class="input-group-addon" id="sizing-addon1"><i class="glyphicon glyphicon-search"></i></span>
-                            <input type="text" class="form-control" name="criterio" placeholder="Ingresa un Criterio de Búsqueda...">
-                            <span class="input-group-btn">
-                                <input type="submit" class="pull-right btn btn-info" value="Buscar Ahora">
-                            </span>
-                        </div>
-                    </form>
-                </div>
                 <div class="card">
                     <div class="card-header">
                         <h2><a href="{{route('alta_venta')}}"><button type="button" class="btn btn-success float-right">+ Registrar Venta</button></a></h2>
@@ -30,28 +19,32 @@
                             <table id="example3" class="table table-striped table-bordered" style="width:100%">
                                 <thead>
                                     <tr>
-                                        <th>Venta</th>
-                                        <th>Cantidad</th>
-                                        <th>Precio</th>
-                                        <th>Caracteristicas</th>
-                                        <th>Descripcion</th>
+                                        <th>Folio</th>
+                                        <th>Fecha</th>
                                         <th>Cliente</th>
+                                        <th>Empleado</th>
+                                        <th>Productos</th>
+                                        <th>Total</th>
                                         <th>Operaciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($ventas as $venta)
                                     <tr>
-                                        <th>{{$venta->venta}}</th>
-                                        <th>{{$venta->cantidad}}</th>
-                                        <th>{{$venta->precio}}</th>
-                                        <td>{{$venta->caracteristicas}}</td>
-                                        <td>{{$venta->descripcion}}</td>
-                                        <td>{{$venta->cliente}}</td>
+                                        <th>{{ $venta->folio }}</th>
+                                        <td>{{ $venta->created_at->format('d/m/Y') }}</td>
+                                        <td>{{ $venta->cliente->nombre }} {{ $venta->cliente->apellido_paterno }}</td>
+                                        <td>{{ $venta->empleado->nombre }} {{ $venta->empleado->apellido_paterno }}</td>
+                                        <td>
+                                            @foreach ($venta->detalles as $detalle)
+                                                <div>{{ $detalle->cantidad }} x {{ $detalle->producto->producto }}</div>
+                                            @endforeach
+                                        </td>
+                                        <td>${{ number_format($venta->total(), 2) }}</td>
                                         <td>
                                             <a href="{{route('detalle_venta',$venta->id)}}"><button type="button" class="btn btn-secondary">Ver</button></a>
                                             <a href="{{route('modificar_venta',$venta->id)}}"><button type="button" class="btn btn-primary">Modificar</button></a>
-                                            <form action="{{route('venta_eliminada',$venta->id)}}" method="post">
+                                            <form action="{{route('venta_eliminada',$venta->id)}}" method="post" onsubmit="return confirm('¿Seguro que quieres eliminar este registro?')">
                                                 {{csrf_field()}}
                                                 {{method_field('DELETE')}}
                                                 <button type="submit" class="btn btn-danger">Eliminar</button>

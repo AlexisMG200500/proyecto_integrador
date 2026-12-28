@@ -14,7 +14,7 @@ class ProductosExport implements FromView, ShouldAutoSize
 {
     use Exportable;
     public function view(): View{
-        $productos = Producto::all();        
+        $productos = Producto::with('categoria')->get();        
         return view('productos.export',[
             'productos'=>$productos
         ]);
